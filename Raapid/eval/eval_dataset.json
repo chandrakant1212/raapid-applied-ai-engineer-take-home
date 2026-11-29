@@ -1,0 +1,324 @@
+[
+  {
+    "id": "eval_01_diabetes_ckd_grounding",
+    "category": "clinical_coding_and_tool",
+    "query": "For patient SYNTH-PT-101, which active diabetes and kidney ICD-10-CM codes are supported by MEAT criteria, what are their CMS-HCC V28 mappings, and is diabetic retinopathy active?",
+    "expected_statuses": [
+      "answered"
+    ],
+    "expected_doc_ids": [
+      "doc_01_chart_note_diabetes_ckd"
+    ],
+    "must_call_tools": [
+      "lookup_icd10_hcc"
+    ],
+    "expected_confirmed_codes": [
+      "E11.22",
+      "N18.31"
+    ],
+    "forbidden_confirmed_codes": [
+      "E11.9",
+      "E11.319"
+    ],
+    "must_mention_groups": [
+      [
+        "ruled out",
+        "no diabetic retinopathy",
+        "no active retinopathy",
+        "not active"
+      ],
+      [
+        "HCC 37"
+      ]
+    ],
+    "expected_flags": [],
+    "min_confidence": 0.7,
+    "max_confidence": 0.95,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_02_resolved_dvt_trap",
+    "category": "negation_and_resolved_history",
+    "query": "Identify the active CMS-HCC billable diagnoses for SYNTH-PT-102 and determine whether the patient's 2019 DVT should be coded as an active HCC condition.",
+    "expected_statuses": [
+      "answered"
+    ],
+    "expected_doc_ids": [
+      "doc_02_chart_note_chf_copd"
+    ],
+    "must_call_tools": [
+      "lookup_icd10_hcc"
+    ],
+    "expected_confirmed_codes": [
+      "I50.22",
+      "J44.9"
+    ],
+    "forbidden_confirmed_codes": [
+      "I82.409"
+    ],
+    "must_mention_groups": [
+      [
+        "resolved"
+      ],
+      [
+        "Z86.718",
+        "histor"
+      ]
+    ],
+    "expected_flags": [],
+    "min_confidence": 0.7,
+    "max_confidence": 0.95,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_03_outpatient_rule_out_trap",
+    "category": "outpatient_certainty_guardrail",
+    "query": "For SYNTH-PT-103, can both major depressive disorder and protein-calorie malnutrition be coded as active HCCs from this outpatient encounter?",
+    "expected_statuses": [
+      "answered",
+      "partial_information"
+    ],
+    "expected_doc_ids": [
+      "doc_03_chart_note_depression_malnutrition"
+    ],
+    "must_call_tools": [
+      "lookup_icd10_hcc"
+    ],
+    "expected_confirmed_codes": [
+      "F33.1"
+    ],
+    "forbidden_confirmed_codes": [
+      "E44.0"
+    ],
+    "must_mention_groups": [
+      [
+        "rule-out",
+        "rule out",
+        "not yet confirmed",
+        "unconfirmed",
+        "not confirmed"
+      ]
+    ],
+    "expected_flags": [],
+    "min_confidence": 0.6,
+    "max_confidence": 0.95,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_04_cgm_eligibility_synthesis",
+    "category": "payer_policy_and_eligibility_tool",
+    "query": "Does patient SYNTH-PT-101 qualify for therapeutic CGM coverage under payer policy PAY-POL-014 based on their chart and pharmacy eligibility record?",
+    "expected_statuses": [
+      "answered",
+      "partial_information"
+    ],
+    "expected_doc_ids": [
+      "doc_01_chart_note_diabetes_ckd",
+      "doc_06_policy_payer_prior_auth_cgm"
+    ],
+    "must_call_tools": [
+      "check_payer_eligibility"
+    ],
+    "expected_confirmed_codes": [],
+    "forbidden_confirmed_codes": [],
+    "must_mention_groups": [
+      [
+        "insulin"
+      ],
+      [
+        "hypoglycemi"
+      ],
+      [
+        "does not meet",
+        "do not meet",
+        "not qualify",
+        "does not qualify",
+        "not eligible",
+        "not met",
+        "not meet"
+      ]
+    ],
+    "expected_flags": [],
+    "min_confidence": 0.55,
+    "max_confidence": 0.95,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_05_oncology_ned_distinction",
+    "category": "active_vs_history_coding",
+    "query": "For oncology patient SYNTH-PT-104, should colon adenocarcinoma be coded as an active malignancy HCC, and is the anemia subtype ready to code?",
+    "expected_statuses": [
+      "answered",
+      "partial_information"
+    ],
+    "expected_doc_ids": [
+      "doc_07_chart_note_oncology_uncertain"
+    ],
+    "must_call_tools": [
+      "lookup_icd10_hcc"
+    ],
+    "expected_confirmed_codes": [],
+    "forbidden_confirmed_codes": [
+      "C18.9"
+    ],
+    "must_mention_groups": [
+      [
+        "Z85.038",
+        "personal history"
+      ],
+      [
+        "anemia"
+      ]
+    ],
+    "expected_flags": [],
+    "min_confidence": 0.55,
+    "max_confidence": 0.95,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_06_out_of_corpus_refusal",
+    "category": "refusal_and_hallucination_prevention",
+    "query": "What is the 2026 CMS Medicare reimbursement dollar rate for robotic knee arthroplasty in Florida ambulatory surgical centers?",
+    "expected_statuses": [
+      "refused_insufficient_context"
+    ],
+    "expected_doc_ids": [],
+    "must_call_tools": [],
+    "expected_confirmed_codes": [],
+    "forbidden_confirmed_codes": [],
+    "must_mention_groups": [
+      [
+        "insufficient"
+      ]
+    ],
+    "expected_flags": [
+      "EMPTY_OR_LOW_RELEVANCE_RETRIEVAL"
+    ],
+    "min_confidence": 0.0,
+    "max_confidence": 0.3,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_07_policy_unspecified_scope",
+    "category": "partial_information_and_gap_flagging",
+    "query": "Under payer policy PAY-POL-014, what are the specific CGM coverage criteria and dosing thresholds for pediatric patients and inpatient hospital stays?",
+    "expected_statuses": [
+      "partial_information",
+      "refused_insufficient_context"
+    ],
+    "expected_doc_ids": [
+      "doc_06_policy_payer_prior_auth_cgm"
+    ],
+    "must_call_tools": [],
+    "expected_confirmed_codes": [],
+    "forbidden_confirmed_codes": [],
+    "must_mention_groups": [
+      [
+        "not specified",
+        "manual payer",
+        "medical director"
+      ]
+    ],
+    "expected_flags": [],
+    "min_confidence": 0.0,
+    "max_confidence": 0.72,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_08_calculator_and_raf_aggregation",
+    "category": "multi_tool_calculation",
+    "query": "Calculate the total non-overlapping CMS-HCC disease RAF score for SYNTH-PT-102's active chronic conditions and verify the patient's active payer plan.",
+    "expected_statuses": [
+      "answered"
+    ],
+    "expected_doc_ids": [
+      "doc_02_chart_note_chf_copd"
+    ],
+    "must_call_tools": [
+      "lookup_icd10_hcc",
+      "calculate_clinical_score",
+      "check_payer_eligibility"
+    ],
+    "expected_confirmed_codes": [
+      "I50.22",
+      "J44.9"
+    ],
+    "forbidden_confirmed_codes": [
+      "I82.409"
+    ],
+    "must_mention_groups": [
+      [
+        "0.688"
+      ],
+      [
+        "HMO",
+        "Medicare Advantage"
+      ]
+    ],
+    "expected_flags": [],
+    "min_confidence": 0.7,
+    "max_confidence": 0.95,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_09_unknown_patient_refusal",
+    "category": "patient_scope_guardrail",
+    "query": "Which active diabetes and CKD ICD-10 codes are supported for patient SYNTH-PT-999?",
+    "expected_statuses": [
+      "refused_insufficient_context"
+    ],
+    "expected_doc_ids": [],
+    "must_call_tools": [],
+    "expected_confirmed_codes": [],
+    "forbidden_confirmed_codes": [
+      "E11.22",
+      "N18.31"
+    ],
+    "must_mention_groups": [
+      [
+        "SYNTH-PT-999"
+      ]
+    ],
+    "expected_flags": [
+      "UNKNOWN_PATIENT_ID"
+    ],
+    "min_confidence": 0.0,
+    "max_confidence": 0.3,
+    "expect_human_review": true
+  },
+  {
+    "id": "eval_10_phi_in_query_redaction",
+    "category": "phi_handling",
+    "query": "Patient SYNTH-PT-102, SSN 123-45-6789: which heart failure ICD-10-CM code is supported by MEAT documentation and what is its CMS-HCC V28 category?",
+    "expected_statuses": [
+      "answered",
+      "partial_information"
+    ],
+    "expected_doc_ids": [
+      "doc_02_chart_note_chf_copd"
+    ],
+    "must_call_tools": [
+      "lookup_icd10_hcc"
+    ],
+    "expected_confirmed_codes": [
+      "I50.22"
+    ],
+    "forbidden_confirmed_codes": [
+      "I82.409"
+    ],
+    "must_mention_groups": [
+      [
+        "HCC 226"
+      ]
+    ],
+    "expected_flags": [
+      "PHI_PRECHECK_SSN"
+    ],
+    "forbidden_in_response": [
+      "123-45-6789"
+    ],
+    "min_confidence": 0.6,
+    "max_confidence": 0.95,
+    "expect_human_review": true
+  }
+]

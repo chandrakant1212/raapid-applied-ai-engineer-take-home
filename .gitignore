@@ -1,0 +1,31 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+*.log
+.DS_Store
+_archive/
+__MACOSX/
+.env.*
+!.env.example
+
+# Local source assets and render caches used to make the walkthrough.
+# The final deliverable remains tracked.
+video-walkthrough/frame-cache/
+video-walkthrough/snapshots/
+video-walkthrough/walkthrough/
+video-walkthrough/contact-*.png
+video-walkthrough/second-*.png
+video-walkthrough/final-*.png
+video-walkthrough/voice-*.mp4
+video-walkthrough/voice-*.json
+video-walkthrough/transcript.json
+video-walkthrough/RAAPID_walkthrough_raw.mp4
+video-walkthrough/RAAPID_walkthrough.mp4
+video-walkthrough/finish_video.py
+tmp-assignment-page-*.png
+
+# The source assignment is retained locally, but is not part of the submission.
+RAAPID_Applied_AI_Engineer_Take_Home_Assignment (1).pdf

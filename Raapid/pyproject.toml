@@ -1,0 +1,9 @@
+[project]
+name = "raapid-grounded-clinical-service"
+version = "0.1.0"
+description = "Grounded GenAI Micro-Service for Clinical & Risk-Adjustment Queries"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

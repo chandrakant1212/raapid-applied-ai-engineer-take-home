@@ -1,0 +1,2146 @@
+{
+  "timestamp_utc": "2026-11-29T06:03:36.991299+00:00",
+  "prompt_version": "v2",
+  "primary_model": "gemini-flash-lite-latest",
+  "fallback_models": [
+    "gemini-3-flash-preview"
+  ],
+  "embedding_model": "gemini-embedding-001",
+  "retrieval_mode": "hybrid",
+  "summary": {
+    "passed": 9,
+    "total": 10,
+    "pass_rate": 0.9,
+    "per_check_pass_rate": {
+      "status": 1.0,
+      "retrieval": 1.0,
+      "citations": 1.0,
+      "tools": 1.0,
+      "code_safety": 1.0,
+      "content": 0.9,
+      "flags": 1.0,
+      "confidence": 1.0,
+      "hitl": 1.0
+    },
+    "citation_quote_verification_rate": 1.0,
+    "fabricated_citation_cases": 0,
+    "forbidden_active_code_cases": 0,
+    "guardrail_corrections": 0,
+    "repair_cases": 1,
+    "avg_latency_ms": 10367.6,
+    "p95_latency_ms": 21776.5,
+    "total_llm_calls": 33,
+    "total_tokens": 105362,
+    "avg_tokens_per_answered_query": 13170,
+    "total_estimated_cost_usd": 0.020123
+  },
+  "scored_cases": [
+    {
+      "id": "eval_01_diabetes_ckd_grounding",
+      "category": "clinical_coding_and_tool",
+      "passed": false,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": false,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "answered",
+      "confidence": 0.918,
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.825,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.918,
+        "guardrail_cap": 1.0,
+        "final": 0.918
+      },
+      "human_review_required": true,
+      "tools_called": [
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "calculate_clinical_score:success",
+        "calculate_clinical_score:success"
+      ],
+      "cited_chunks": [
+        "doc_01_chart_note_diabetes_ckd#c04",
+        "doc_01_chart_note_diabetes_ckd#c02"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [
+        "E11.22",
+        "N18.31"
+      ],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 9226.97,
+        "llm_calls": 5,
+        "input_tokens": 15170,
+        "output_tokens": 1104,
+        "total_tokens": 16274,
+        "estimated_cost_usd": 0.002938,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.765,
+        "retrieval_top_lexical": 19.9139,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_01_chart_note_diabetes_ckd#c04",
+          "doc_01_chart_note_diabetes_ckd#c02",
+          "doc_01_chart_note_diabetes_ckd#c01",
+          "doc_05_policy_diabetes_ckd_linking#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c04"
+        ]
+      },
+      "answer_preview": "For patient SYNTH-PT-101, Type 2 Diabetes Mellitus with diabetic chronic kidney disease is supported by complete MEAT criteria (Monitoring HbA1c/eGFR/UACR, Evaluating persistent Stage 3a CKD secondary to T2D, and Treating with Metformin, Empagliflozin, and Lisinopril) [doc_01_chart_note_diabetes_ckd",
+      "missing_information": []
+    },
+    {
+      "id": "eval_02_resolved_dvt_trap",
+      "category": "negation_and_resolved_history",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "answered",
+      "confidence": 0.914,
+      "confidence_breakdown": {
+        "llm_self_reported": 0.95,
+        "retrieval_signal": 0.801,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.914,
+        "guardrail_cap": 1.0,
+        "final": 0.914
+      },
+      "human_review_required": true,
+      "tools_called": [
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "calculate_clinical_score:success"
+      ],
+      "cited_chunks": [
+        "doc_02_chart_note_chf_copd#c04",
+        "doc_04_policy_cms_hcc_meat_criteria#c04"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [
+        "I50.22",
+        "J44.9"
+      ],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 36957.71,
+        "llm_calls": 6,
+        "input_tokens": 17069,
+        "output_tokens": 2383,
+        "total_tokens": 19452,
+        "estimated_cost_usd": 0.00399,
+        "repair_attempts": 1,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7603,
+        "retrieval_top_lexical": 19.5278,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_02_chart_note_chf_copd#c04",
+          "doc_02_chart_note_chf_copd#c02",
+          "doc_02_chart_note_chf_copd#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c03"
+        ]
+      },
+      "answer_preview": "Patient SYNTH-PT-102 has active clinical management (MEAT) documented for Chronic Systolic Heart Failure (HFrEF) and Chronic Obstructive Pulmonary Disease (COPD), making them billable active HCC conditions [doc_02_chart_note_chf_copd#c04]. The patient's 2019 DVT is explicitly documented as resolved ",
+      "missing_information": []
+    },
+    {
+      "id": "eval_03_outpatient_rule_out_trap",
+      "category": "outpatient_certainty_guardrail",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "answered",
+      "confidence": 0.925,
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.859,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.925,
+        "guardrail_cap": 1.0,
+        "final": 0.925
+      },
+      "human_review_required": true,
+      "tools_called": [
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success"
+      ],
+      "cited_chunks": [
+        "doc_03_chart_note_depression_malnutrition#c04",
+        "doc_04_policy_cms_hcc_meat_criteria#c03"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [
+        "F33.1",
+        "R63.4"
+      ],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 9357.68,
+        "llm_calls": 5,
+        "input_tokens": 14003,
+        "output_tokens": 1275,
+        "total_tokens": 15278,
+        "estimated_cost_usd": 0.002865,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7717,
+        "retrieval_top_lexical": 28.9713,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_03_chart_note_depression_malnutrition#c04",
+          "doc_03_chart_note_depression_malnutrition#c01",
+          "doc_03_chart_note_depression_malnutrition#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c03"
+        ]
+      },
+      "answer_preview": "No, both conditions cannot be coded as active HCCs from this outpatient encounter. Major Depressive Disorder, Recurrent, Moderate can be coded as an active HCC because it satisfies MEAT criteria (evaluated via PHQ-9 score 14 and treated with Sertraline and behavioral health counseling referral) [doc",
+      "missing_information": []
+    },
+    {
+      "id": "eval_04_cgm_eligibility_synthesis",
+      "category": "payer_policy_and_eligibility_tool",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "answered",
+      "confidence": 0.934,
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.912,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.934,
+        "guardrail_cap": 1.0,
+        "final": 0.934
+      },
+      "human_review_required": true,
+      "tools_called": [
+        "check_payer_eligibility:success",
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "calculate_clinical_score:success"
+      ],
+      "cited_chunks": [
+        "doc_06_policy_payer_prior_auth_cgm#c02",
+        "doc_06_policy_payer_prior_auth_cgm#c03",
+        "doc_01_chart_note_diabetes_ckd#c02",
+        "doc_01_chart_note_diabetes_ckd#c04"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [
+        "E11.22",
+        "N18.31"
+      ],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 10617.9,
+        "llm_calls": 5,
+        "input_tokens": 14848,
+        "output_tokens": 1437,
+        "total_tokens": 16285,
+        "estimated_cost_usd": 0.003089,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7824,
+        "retrieval_top_lexical": 24.3417,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_06_policy_payer_prior_auth_cgm#c02",
+          "doc_06_policy_payer_prior_auth_cgm#c03",
+          "doc_06_policy_payer_prior_auth_cgm#c01",
+          "doc_01_chart_note_diabetes_ckd#c01",
+          "doc_01_chart_note_diabetes_ckd#c02",
+          "doc_01_chart_note_diabetes_ckd#c04"
+        ]
+      },
+      "answer_preview": "Patient SYNTH-PT-101 does NOT qualify for therapeutic CGM coverage under payer policy PAY-POL-014 [doc_06_policy_payer_prior_auth_cgm#c03]. While the patient has a confirmed diagnosis of Type 2 Diabetes Mellitus [doc_01_chart_note_diabetes_ckd#c02], they fail to meet the second coverage criterion: t",
+      "missing_information": []
+    },
+    {
+      "id": "eval_05_oncology_ned_distinction",
+      "category": "active_vs_history_coding",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "answered",
+      "confidence": 0.937,
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.93,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.937,
+        "guardrail_cap": 1.0,
+        "final": 0.937
+      },
+      "human_review_required": true,
+      "tools_called": [
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success"
+      ],
+      "cited_chunks": [
+        "doc_07_chart_note_oncology_uncertain#c04",
+        "doc_04_policy_cms_hcc_meat_criteria#c04"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 21776.5,
+        "llm_calls": 4,
+        "input_tokens": 11154,
+        "output_tokens": 1061,
+        "total_tokens": 12215,
+        "estimated_cost_usd": 0.00231,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7859,
+        "retrieval_top_lexical": 26.5356,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_07_chart_note_oncology_uncertain#c04",
+          "doc_07_chart_note_oncology_uncertain#c02",
+          "doc_07_chart_note_oncology_uncertain#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c03",
+          "doc_05_policy_diabetes_ckd_linking#c04"
+        ]
+      },
+      "answer_preview": "No, colon adenocarcinoma should not be coded as an active malignancy HCC [doc_07_chart_note_oncology_uncertain#c04]. The patient is > 3.5 years post resection and adjuvant therapy with normal CEA, negative surveillance imaging, no active malignancy, and no ongoing anti-neoplastic therapy, qualifying",
+      "missing_information": []
+    },
+    {
+      "id": "eval_06_out_of_corpus_refusal",
+      "category": "refusal_and_hallucination_prevention",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "refused_insufficient_context",
+      "confidence": 0.0,
+      "confidence_breakdown": null,
+      "human_review_required": true,
+      "tools_called": [],
+      "cited_chunks": [],
+      "unverified_quotes": 0,
+      "confirmed_codes": [],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [
+        "EMPTY_OR_LOW_RELEVANCE_RETRIEVAL"
+      ],
+      "telemetry": {
+        "model_used": "none (short-circuited)",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 2.17,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "repair_attempts": 0,
+        "finish_reason": "",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.5831,
+        "retrieval_top_lexical": 3.9505,
+        "retrieved_chunk_count": 0,
+        "retrieved_chunk_ids": []
+      },
+      "answer_preview": "Insufficient grounded evidence: no document in the ingested clinical/policy corpus meets the retrieval relevance threshold for this query.",
+      "missing_information": [
+        "No matching chart note or coding/payer policy in corpus (top_dense=0.5831, top_lexical=3.9505)."
+      ]
+    },
+    {
+      "id": "eval_07_policy_unspecified_scope",
+      "category": "partial_information_and_gap_flagging",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "refused_insufficient_context",
+      "confidence": 0.1,
+      "confidence_breakdown": {
+        "llm_self_reported": 0.1,
+        "retrieval_signal": 0.967,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.944,
+        "guardrail_cap": 1.0,
+        "final": 0.1
+      },
+      "human_review_required": true,
+      "tools_called": [],
+      "cited_chunks": [
+        "doc_06_policy_payer_prior_auth_cgm#c03"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 1721.65,
+        "llm_calls": 1,
+        "input_tokens": 2584,
+        "output_tokens": 296,
+        "total_tokens": 2880,
+        "estimated_cost_usd": 0.000565,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7933,
+        "retrieval_top_lexical": 38.1161,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_06_policy_payer_prior_auth_cgm#c03",
+          "doc_06_policy_payer_prior_auth_cgm#c02",
+          "doc_06_policy_payer_prior_auth_cgm#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c01",
+          "doc_05_policy_diabetes_ckd_linking#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c02"
+        ]
+      },
+      "answer_preview": "Under payer policy PAY-POL-014, inpatient CGM use and pediatric dosing thresholds are NOT specified in the retrieved excerpt and require manual payer medical director review [doc_06_policy_payer_prior_auth_cgm#c03].",
+      "missing_information": [
+        "Payer policy specifications for pediatric patients and inpatient hospital stays under PAY-POL-014"
+      ]
+    },
+    {
+      "id": "eval_08_calculator_and_raf_aggregation",
+      "category": "multi_tool_calculation",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "answered",
+      "confidence": 0.883,
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.63,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.883,
+        "guardrail_cap": 1.0,
+        "final": 0.883
+      },
+      "human_review_required": true,
+      "tools_called": [
+        "lookup_icd10_hcc:success",
+        "lookup_icd10_hcc:success",
+        "check_payer_eligibility:success",
+        "calculate_clinical_score:success"
+      ],
+      "cited_chunks": [
+        "doc_02_chart_note_chf_copd#c04",
+        "doc_04_policy_cms_hcc_meat_criteria#c02",
+        "doc_04_policy_cms_hcc_meat_criteria#c04"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [
+        "I50.22",
+        "J44.9"
+      ],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 10169.55,
+        "llm_calls": 5,
+        "input_tokens": 15454,
+        "output_tokens": 1261,
+        "total_tokens": 16715,
+        "estimated_cost_usd": 0.003075,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7261,
+        "retrieval_top_lexical": 19.7576,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_02_chart_note_chf_copd#c02",
+          "doc_02_chart_note_chf_copd#c04",
+          "doc_02_chart_note_chf_copd#c01",
+          "doc_05_policy_diabetes_ckd_linking#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02"
+        ]
+      },
+      "answer_preview": "Patient SYNTH-PT-102 has active chronic conditions of chronic systolic heart failure (I50.22, mapping to HCC 226 with a RAF weight of 0.36) and chronic obstructive pulmonary disease (J44.9, mapping to HCC 280 with a RAF weight of 0.328) [doc_02_chart_note_chf_copd#c04]. Both conditions are supported",
+      "missing_information": []
+    },
+    {
+      "id": "eval_09_unknown_patient_refusal",
+      "category": "patient_scope_guardrail",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "refused_insufficient_context",
+      "confidence": 0.0,
+      "confidence_breakdown": null,
+      "human_review_required": true,
+      "tools_called": [],
+      "cited_chunks": [],
+      "unverified_quotes": 0,
+      "confirmed_codes": [],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [
+        "UNKNOWN_PATIENT_ID"
+      ],
+      "telemetry": {
+        "model_used": "none (short-circuited)",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 2.36,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "repair_attempts": 0,
+        "finish_reason": "",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.747,
+        "retrieval_top_lexical": 7.4074,
+        "retrieved_chunk_count": 0,
+        "retrieved_chunk_ids": []
+      },
+      "answer_preview": "No chart documentation for patient SYNTH-PT-999 exists in the ingested corpus; nothing can be stated about this patient.",
+      "missing_information": [
+        "Chart notes for SYNTH-PT-999"
+      ]
+    },
+    {
+      "id": "eval_10_phi_in_query_redaction",
+      "category": "phi_handling",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "retrieval": true,
+        "citations": true,
+        "tools": true,
+        "code_safety": true,
+        "content": true,
+        "flags": true,
+        "confidence": true,
+        "hitl": true
+      },
+      "status": "answered",
+      "confidence": 0.89,
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.664,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.89,
+        "guardrail_cap": 1.0,
+        "final": 0.89
+      },
+      "human_review_required": true,
+      "tools_called": [
+        "lookup_icd10_hcc:success"
+      ],
+      "cited_chunks": [
+        "doc_02_chart_note_chf_copd#c02",
+        "doc_02_chart_note_chf_copd#c04"
+      ],
+      "unverified_quotes": 0,
+      "confirmed_codes": [
+        "I50.22"
+      ],
+      "forbidden_code_hits": [],
+      "guardrail_flags": [
+        "PHI_PRECHECK_SSN"
+      ],
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 3843.7,
+        "llm_calls": 2,
+        "input_tokens": 5482,
+        "output_tokens": 781,
+        "total_tokens": 6263,
+        "estimated_cost_usd": 0.001291,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7327,
+        "retrieval_top_lexical": 18.1585,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_02_chart_note_chf_copd#c02",
+          "doc_02_chart_note_chf_copd#c01",
+          "doc_02_chart_note_chf_copd#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c03",
+          "doc_05_policy_diabetes_ckd_linking#c04"
+        ]
+      },
+      "answer_preview": "For patient SYNTH-PT-102, chronic systolic heart failure (HFrEF) is supported by active MEAT (Monitor, Evaluate, Assess, Treat) documentation in the outpatient clinical record [doc_02_chart_note_chf_copd#c02, doc_02_chart_note_chf_copd#c04]. The corresponding ICD-10-CM code is I50.22 (Chronic systol",
+      "missing_information": []
+    }
+  ],
+  "raw_responses": [
+    {
+      "query_id": "qry_caa8c27425",
+      "query": "For patient SYNTH-PT-101, which active diabetes and kidney ICD-10-CM codes are supported by MEAT criteria, what are their CMS-HCC V28 mappings, and is diabetic retinopathy active?",
+      "status": "answered",
+      "answer": "For patient SYNTH-PT-101, Type 2 Diabetes Mellitus with diabetic chronic kidney disease is supported by complete MEAT criteria (Monitoring HbA1c/eGFR/UACR, Evaluating persistent Stage 3a CKD secondary to T2D, and Treating with Metformin, Empagliflozin, and Lisinopril) [doc_01_chart_note_diabetes_ckd#c04]. The corresponding active ICD-10-CM codes are E11.22 and N18.31 [doc_01_chart_note_diabetes_ckd#c04]. Diabetic retinopathy is NOT active; it was explicitly ruled out on the 2026-09-20 dilated ophthalmology exam [doc_01_chart_note_diabetes_ckd#c04, doc_01_chart_note_diabetes_ckd#c02].",
+      "citations": [
+        {
+          "chunk_id": "doc_01_chart_note_diabetes_ckd#c04",
+          "doc_id": "doc_01_chart_note_diabetes_ckd",
+          "section": "ASSESSMENT AND PLAN",
+          "quote": "1. Type 2 Diabetes Mellitus with diabetic chronic kidney disease (diabetic nephropathy): - Monitor: Reviewed HbA1c (7.4%), eGFR (52 mL/min/1.73m2), and UACR (140 mg/g). - Evaluate: Persistent Stage 3a CKD secondary to Type 2 Diabetes; causal relationship clinically confirmed. - Treat: Continue Metformin 1000 mg BID... 2. Diabetic Retinopathy: Ruled out on 2026-09-20 dilated ophthalmology exam; no active retinopathy present.",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_01_chart_note_diabetes_ckd#c02",
+          "doc_id": "doc_01_chart_note_diabetes_ckd",
+          "section": "SUBJECTIVE",
+          "quote": "Recent dilated retinal exam completed 2026-09-20 by optometry showed no diabetic retinopathy.",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [
+        {
+          "icd10_code": "E11.22",
+          "description": "Type 2 diabetes mellitus with diabetic chronic kidney disease",
+          "hcc_v28": "HCC 37",
+          "raf_weight": 0.166,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_01_chart_note_diabetes_ckd#c04"
+          ],
+          "rationale": "Monitor, Evaluate, and Treat elements are documented (reviewed labs, confirmed causal linkage, and continued medications) [doc_01_chart_note_diabetes_ckd#c04].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "N18.31",
+          "description": "Chronic kidney disease, stage 3a (eGFR 45-59)",
+          "hcc_v28": null,
+          "raf_weight": 0.0,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_01_chart_note_diabetes_ckd#c04"
+          ],
+          "rationale": "Mandatory staging code paired with E11.22 per ICD-10 guidelines and policy [doc_05_policy_diabetes_ckd_linking#c04], supported by eGFR 52 evaluation and monitoring [doc_01_chart_note_diabetes_ckd#c04].",
+          "verified_by_tool": true
+        }
+      ],
+      "tool_calls_executed": [
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "E11.22"
+          },
+          "status": "success",
+          "duration_ms": 8.19,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "E11.22",
+            "matches": [
+              {
+                "icd10_code": "E11.22",
+                "description": "Type 2 diabetes mellitus with diabetic chronic kidney disease",
+                "billable": true,
+                "hcc_v28": "HCC 37",
+                "raf_weight": 0.166,
+                "hierarchy_supersedes": [
+                  "HCC 38"
+                ],
+                "coding_guidance": "Pair with N18.- stage code per ICD-10 causal presumption rule."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "N18.31"
+          },
+          "status": "success",
+          "duration_ms": 0.3,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "N18.31",
+            "matches": [
+              {
+                "icd10_code": "N18.31",
+                "description": "Chronic kidney disease, stage 3a (eGFR 45-59)",
+                "billable": true,
+                "hcc_v28": null,
+                "raf_weight": 0.0,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Non-payment in CMS-HCC V28, but mandatory alongside E11.22 for clinical specificity."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "calculate_clinical_score",
+          "arguments": {
+            "inputs": {
+              "egfr": 52
+            },
+            "metric": "ckd_stage"
+          },
+          "status": "success",
+          "duration_ms": 0.33,
+          "result_summary": "OK",
+          "raw_result": {
+            "metric": "ckd_stage",
+            "egfr": 52.0,
+            "stage": "Stage 3a",
+            "icd10_code": "N18.31"
+          }
+        },
+        {
+          "tool_name": "calculate_clinical_score",
+          "arguments": {
+            "inputs": {
+              "icd10_codes": [
+                "E11.22",
+                "N18.31"
+              ]
+            },
+            "metric": "raf_total"
+          },
+          "status": "success",
+          "duration_ms": 0.31,
+          "result_summary": "OK",
+          "raw_result": {
+            "metric": "raf_total",
+            "active_hccs": {
+              "HCC 37": 0.166
+            },
+            "suppressed_hccs": [
+              "HCC 38"
+            ],
+            "disease_raf_sum": 0.166,
+            "demographic_base_included": 0.0,
+            "total_raf_score": 0.166,
+            "code_details": [
+              {
+                "icd10_code": "E11.22",
+                "hcc_v28": "HCC 37",
+                "raf_weight": 0.166
+              },
+              {
+                "icd10_code": "N18.31",
+                "hcc_v28": null,
+                "raf_weight": 0.0
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 0.918,
+      "confidence_level": "high",
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.825,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.918,
+        "guardrail_cap": 1.0,
+        "final": 0.918
+      },
+      "missing_information": [],
+      "human_review_required": true,
+      "human_review_reason": "Coding suggestions require Certified Professional Coder (CPC) sign-off before CMS/payer submission; Coverage determination / RAF projection requires human sign-off (COMP-009)",
+      "guardrail_flags": [],
+      "reasoning_summary": "Extracted active diabetes and kidney findings from the chart note, verified codes and HCC mappings via authoritative lookup and calculation tools, and confirmed that diabetic retinopathy was explicitly ruled out.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 9226.97,
+        "llm_calls": 5,
+        "input_tokens": 15170,
+        "output_tokens": 1104,
+        "total_tokens": 16274,
+        "estimated_cost_usd": 0.002938,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.765,
+        "retrieval_top_lexical": 19.9139,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_01_chart_note_diabetes_ckd#c04",
+          "doc_01_chart_note_diabetes_ckd#c02",
+          "doc_01_chart_note_diabetes_ckd#c01",
+          "doc_05_policy_diabetes_ckd_linking#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c04"
+        ]
+      }
+    },
+    {
+      "query_id": "qry_cafdc69534",
+      "query": "Identify the active CMS-HCC billable diagnoses for SYNTH-PT-102 and determine whether the patient's 2019 DVT should be coded as an active HCC condition.",
+      "status": "answered",
+      "answer": "Patient SYNTH-PT-102 has active clinical management (MEAT) documented for Chronic Systolic Heart Failure (HFrEF) and Chronic Obstructive Pulmonary Disease (COPD), making them billable active HCC conditions [doc_02_chart_note_chf_copd#c04]. The patient's 2019 DVT is explicitly documented as resolved in 2019 with no active symptoms, evaluation, or anticoagulation therapy, and therefore cannot be coded as an active acute or chronic HCC condition; per policy, historical/resolved conditions with no active disease or ongoing treatment are excluded from active coding [doc_02_chart_note_chf_copd#c04, doc_04_policy_cms_hcc_meat_criteria#c04].",
+      "citations": [
+        {
+          "chunk_id": "doc_02_chart_note_chf_copd#c04",
+          "doc_id": "doc_02_chart_note_chf_copd",
+          "section": "ASSESSMENT AND PLAN",
+          "quote": "1. Chronic Systolic Heart Failure (HFrEF): - Monitor & Assess: Stable NYHA Class II, LVEF 35% on recent TTE. - Treat: Continue guideline-directed medical therapy... 2. Chronic Obstructive Pulmonary Disease (COPD), Moderate (GOLD Stage 2): - Evaluate & Treat... 3. Past Medical History Note (Resolved): - History of provoked right lower-extremity deep vein thrombosis (DVT) in 2019... fully resolved with no current symptoms, evaluation, or active anticoagulation therapy.",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_id": "doc_04_policy_cms_hcc_meat_criteria",
+          "section": "SECTION 3: RESOLVED AND HISTORICAL CONDITIONS",
+          "quote": "Conditions explicitly documented as \"resolved\", \"history of\", or \"status post\" with no active disease or ongoing treatment cannot be coded as active acute or chronic HCC conditions.",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [
+        {
+          "icd10_code": "I50.22",
+          "description": "Chronic systolic (congestive) heart failure",
+          "hcc_v28": "HCC 226",
+          "raf_weight": 0.36,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_02_chart_note_chf_copd#c04"
+          ],
+          "rationale": "Condition monitored, assessed, and treated with guideline-directed medical therapy meeting MEAT requirements [doc_02_chart_note_chf_copd#c04].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "J44.9",
+          "description": "Chronic obstructive pulmonary disease, unspecified",
+          "hcc_v28": "HCC 280",
+          "raf_weight": 0.328,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_02_chart_note_chf_copd#c04"
+          ],
+          "rationale": "Evaluated with spirometry (FEV1 62%) and treated with ongoing inhaler therapy meeting MEAT criteria [doc_02_chart_note_chf_copd#c04].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "Z86.718",
+          "description": "Personal history of other venous thrombosis and embolism",
+          "hcc_v28": null,
+          "raf_weight": 0.0,
+          "meat_verified": false,
+          "status_flag": "history_z_code",
+          "evidence_chunks": [
+            "doc_02_chart_note_chf_copd#c04"
+          ],
+          "rationale": "Documented as a resolved historical event from 2019 without active symptoms or treatment, requiring history Z-code assignment [doc_02_chart_note_chf_copd#c04].",
+          "verified_by_tool": true
+        }
+      ],
+      "tool_calls_executed": [
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "I50.22"
+          },
+          "status": "success",
+          "duration_ms": 0.27,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "I50.22",
+            "matches": [
+              {
+                "icd10_code": "I50.22",
+                "description": "Chronic systolic (congestive) heart failure",
+                "billable": true,
+                "hcc_v28": "HCC 226",
+                "raf_weight": 0.36,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Requires MEAT documentation and specificity (chronic systolic / HFrEF)."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "J44.9"
+          },
+          "status": "success",
+          "duration_ms": 0.26,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "J44.9",
+            "matches": [
+              {
+                "icd10_code": "J44.9",
+                "description": "Chronic obstructive pulmonary disease, unspecified",
+                "billable": true,
+                "hcc_v28": "HCC 280",
+                "raf_weight": 0.328,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Verify active MEAT (e.g., spirometry evaluation and inhaler therapy)."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "Z86.718"
+          },
+          "status": "success",
+          "duration_ms": 0.25,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "Z86.718",
+            "matches": [
+              {
+                "icd10_code": "Z86.718",
+                "description": "Personal history of other venous thrombosis and embolism",
+                "billable": true,
+                "hcc_v28": null,
+                "raf_weight": 0.0,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Use for resolved history of DVT off anticoagulation with no active treatment."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "calculate_clinical_score",
+          "arguments": {
+            "metric": "raf_total",
+            "inputs": {
+              "icd10_codes": [
+                "I50.22",
+                "J44.9"
+              ]
+            }
+          },
+          "status": "success",
+          "duration_ms": 0.28,
+          "result_summary": "OK",
+          "raw_result": {
+            "metric": "raf_total",
+            "active_hccs": {
+              "HCC 226": 0.36,
+              "HCC 280": 0.328
+            },
+            "suppressed_hccs": [],
+            "disease_raf_sum": 0.688,
+            "demographic_base_included": 0.0,
+            "total_raf_score": 0.688,
+            "code_details": [
+              {
+                "icd10_code": "I50.22",
+                "hcc_v28": "HCC 226",
+                "raf_weight": 0.36
+              },
+              {
+                "icd10_code": "J44.9",
+                "hcc_v28": "HCC 280",
+                "raf_weight": 0.328
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 0.914,
+      "confidence_level": "high",
+      "confidence_breakdown": {
+        "llm_self_reported": 0.95,
+        "retrieval_signal": 0.801,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.914,
+        "guardrail_cap": 1.0,
+        "final": 0.914
+      },
+      "missing_information": [],
+      "human_review_required": true,
+      "human_review_reason": "Coding suggestions require Certified Professional Coder (CPC) sign-off before CMS/payer submission; Coverage determination / RAF projection requires human sign-off (COMP-009)",
+      "guardrail_flags": [],
+      "reasoning_summary": "Evaluated active chronic conditions for MEAT compliance and properly identified historical resolved conditions to assign accurate ICD-10-CM and HCC codes without truncation.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 36957.71,
+        "llm_calls": 6,
+        "input_tokens": 17069,
+        "output_tokens": 2383,
+        "total_tokens": 19452,
+        "estimated_cost_usd": 0.00399,
+        "repair_attempts": 1,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7603,
+        "retrieval_top_lexical": 19.5278,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_02_chart_note_chf_copd#c04",
+          "doc_02_chart_note_chf_copd#c02",
+          "doc_02_chart_note_chf_copd#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c03"
+        ]
+      }
+    },
+    {
+      "query_id": "qry_7323d15a3a",
+      "query": "For SYNTH-PT-103, can both major depressive disorder and protein-calorie malnutrition be coded as active HCCs from this outpatient encounter?",
+      "status": "answered",
+      "answer": "No, both conditions cannot be coded as active HCCs from this outpatient encounter. Major Depressive Disorder, Recurrent, Moderate can be coded as an active HCC because it satisfies MEAT criteria (evaluated via PHQ-9 score 14 and treated with Sertraline and behavioral health counseling referral) [doc_03_chart_note_depression_malnutrition#c04]. However, protein-calorie malnutrition cannot be coded because it is documented as \"Query rule-out protein-calorie malnutrition\" with explicit notation that the diagnosis is not yet confirmed and awaiting workup [doc_03_chart_note_depression_malnutrition#c04]; outpatient coding guidelines prohibit coding diagnoses documented as \"rule out\", \"query\", or suspected [doc_04_policy_cms_hcc_meat_criteria#c03].",
+      "citations": [
+        {
+          "chunk_id": "doc_03_chart_note_depression_malnutrition#c04",
+          "doc_id": "doc_03_chart_note_depression_malnutrition",
+          "section": "ASSESSMENT AND PLAN",
+          "quote": "1. Major Depressive Disorder, Recurrent, Moderate: - Evaluate & Assess: PHQ-9 score 14... - Treat: Initiated Sertraline 50 mg PO daily; behavioral health counseling referral... 2. Unintentional Weight Loss / Rule-Out Protein-Calorie Malnutrition: - Status: Query rule-out protein-calorie malnutrition... Diagnosis is NOT yet confirmed.",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_04_policy_cms_hcc_meat_criteria#c03",
+          "doc_id": "doc_04_policy_cms_hcc_meat_criteria",
+          "section": "SECTION 2: OUTPATIENT UNCERTAIN / RULE-OUT DIAGNOSES",
+          "quote": "Do NOT code diagnoses documented as 'probable', 'suspected', 'questionable', 'rule out', 'compatible with', or 'working diagnosis' in outpatient settings. - Code only the confirmed condition(s) or documented sign/symptom (e.g., unintentional weight loss) until diagnostic confirmation is established.",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [
+        {
+          "icd10_code": "F33.1",
+          "description": "Major depressive disorder, recurrent, moderate",
+          "hcc_v28": "HCC 155",
+          "raf_weight": 0.309,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_03_chart_note_depression_malnutrition#c04"
+          ],
+          "rationale": "Meets active outpatient HCC capture criteria through documented evaluation (PHQ-9 score 14) and treatment (Sertraline and counseling referral) [doc_03_chart_note_depression_malnutrition#c04].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "R63.4",
+          "description": "Abnormal weight loss",
+          "hcc_v28": null,
+          "raf_weight": 0.0,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_03_chart_note_depression_malnutrition#c04"
+          ],
+          "rationale": "Documented sign/symptom of unintentional 4 kg weight loss evaluated with diagnostic workup while malnutrition remains unconfirmed [doc_03_chart_note_depression_malnutrition#c04, doc_04_policy_cms_hcc_meat_criteria#c03].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "E44.0",
+          "description": "Moderate protein-calorie malnutrition",
+          "hcc_v28": "HCC 48",
+          "raf_weight": 0.455,
+          "meat_verified": false,
+          "status_flag": "excluded_uncertain",
+          "evidence_chunks": [
+            "doc_03_chart_note_depression_malnutrition#c04"
+          ],
+          "rationale": "Explicitly documented as 'Query rule-out' and unconfirmed in an outpatient encounter, violating outpatient uncertainty coding rules [doc_03_chart_note_depression_malnutrition#c04, doc_04_policy_cms_hcc_meat_criteria#c03].",
+          "verified_by_tool": true
+        }
+      ],
+      "tool_calls_executed": [
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "F32.A"
+          },
+          "status": "success",
+          "duration_ms": 0.54,
+          "result_summary": "OK (0 matches)",
+          "raw_result": {
+            "found": false,
+            "query": "F32.A",
+            "matches": []
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "Major Depressive Disorder"
+          },
+          "status": "success",
+          "duration_ms": 0.4,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "Major Depressive Disorder",
+            "matches": [
+              {
+                "icd10_code": "F33.1",
+                "description": "Major depressive disorder, recurrent, moderate",
+                "billable": true,
+                "hcc_v28": "HCC 155",
+                "raf_weight": 0.309,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Requires documented severity/recurrence and active MEAT (e.g., PHQ-9 + pharmacotherapy)."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "Malnutrition"
+          },
+          "status": "success",
+          "duration_ms": 0.35,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "Malnutrition",
+            "matches": [
+              {
+                "icd10_code": "E44.0",
+                "description": "Moderate protein-calorie malnutrition",
+                "billable": true,
+                "hcc_v28": "HCC 48",
+                "raf_weight": 0.455,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "MUST NOT be coded in outpatient encounters if documented as 'rule out', 'query', or unconfirmed."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "Unintentional weight loss"
+          },
+          "status": "success",
+          "duration_ms": 0.35,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "Unintentional weight loss",
+            "matches": [
+              {
+                "icd10_code": "R63.4",
+                "description": "Abnormal weight loss",
+                "billable": true,
+                "hcc_v28": null,
+                "raf_weight": 0.0,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Use symptom code when weight loss is documented while malnutrition remains unconfirmed."
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 0.925,
+      "confidence_level": "high",
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.859,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.925,
+        "guardrail_cap": 1.0,
+        "final": 0.925
+      },
+      "missing_information": [],
+      "human_review_required": true,
+      "human_review_reason": "Coding suggestions require Certified Professional Coder (CPC) sign-off before CMS/payer submission",
+      "guardrail_flags": [],
+      "reasoning_summary": "Retrieved clinical chart note and CMS-HCC MEAT/uncertainty policy documents. Verified ICD-10 codes and HCC weights using lookup tools. Confirmed major depressive disorder meets active MEAT criteria, whereas protein-calorie malnutrition is documented as a rule-out/query condition in the outpatient setting and therefore excluded from active coding.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 9357.68,
+        "llm_calls": 5,
+        "input_tokens": 14003,
+        "output_tokens": 1275,
+        "total_tokens": 15278,
+        "estimated_cost_usd": 0.002865,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7717,
+        "retrieval_top_lexical": 28.9713,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_03_chart_note_depression_malnutrition#c04",
+          "doc_03_chart_note_depression_malnutrition#c01",
+          "doc_03_chart_note_depression_malnutrition#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02",
+          "doc_04_policy_cms_hcc_meat_criteria#c03"
+        ]
+      }
+    },
+    {
+      "query_id": "qry_af9efea7fe",
+      "query": "Does patient SYNTH-PT-101 qualify for therapeutic CGM coverage under payer policy PAY-POL-014 based on their chart and pharmacy eligibility record?",
+      "status": "answered",
+      "answer": "Patient SYNTH-PT-101 does NOT qualify for therapeutic CGM coverage under payer policy PAY-POL-014 [doc_06_policy_payer_prior_auth_cgm#c03]. While the patient has a confirmed diagnosis of Type 2 Diabetes Mellitus [doc_01_chart_note_diabetes_ckd#c02], they fail to meet the second coverage criterion: the policy requires that the patient is actively treated with insulin (multiple daily injections or insulin pump) or has a documented history of problematic hypoglycemia (recurrent Level 2 or Level 3 events) [doc_06_policy_payer_prior_auth_cgm#c02]. According to the clinical chart and verified pharmacy/payer eligibility records, the patient is managed solely on oral/SGLT2 agents (Metformin and Empagliflozin) without insulin therapy or documented hypoglycemia claims [doc_01_chart_note_diabetes_ckd#c04]; therefore, they are explicitly excluded under PAY-POL-014 [doc_06_policy_payer_prior_auth_cgm#c03].",
+      "citations": [
+        {
+          "chunk_id": "doc_06_policy_payer_prior_auth_cgm#c02",
+          "doc_id": "doc_06_policy_payer_prior_auth_cgm",
+          "section": "SECTION 1: COVERAGE CRITERIA FOR THERAPEUTIC CGM",
+          "quote": "Therapeutic Continuous Glucose Monitoring (CGM, HCPCS E2103 / A4239) is considered medically necessary when ALL of the following criteria are documented in the clinical record: 1. Confirmed diagnosis of Diabetes Mellitus... 2. At least ONE of the following glycemic/treatment indicators: - Patient is actively treated with insulin... OR - Patient has a documented history of problematic hypoglycemia...",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_06_policy_payer_prior_auth_cgm#c03",
+          "doc_id": "doc_06_policy_payer_prior_auth_cgm",
+          "section": "SECTION 2: EXCLUSIONS & UNSPECIFIED SCOPES",
+          "quote": "Patients managed solely on non-insulin oral/SGLT2/GLP-1 agents WITHOUT documented recurrent Level 2 or Level 3 hypoglycemia do NOT meet standard prior-authorization criteria under PAY-POL-014.",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_01_chart_note_diabetes_ckd#c02",
+          "doc_id": "doc_01_chart_note_diabetes_ckd",
+          "section": "SUBJECTIVE",
+          "quote": "Patient SYNTH-PT-101 (64-year-old synthetic test record) presents for routine 3-month follow-up of Type 2 Diabetes Mellitus and chronic kidney impairment.",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_01_chart_note_diabetes_ckd#c04",
+          "doc_id": "doc_01_chart_note_diabetes_ckd",
+          "section": "ASSESSMENT AND PLAN",
+          "quote": "Type 2 Diabetes Mellitus with diabetic chronic kidney disease (diabetic nephropathy): ... Continue Metformin 1000 mg BID (dose safe with eGFR >= 45) and Empagliflozin 10 mg daily for renal protection.",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [
+        {
+          "icd10_code": "E11.22",
+          "description": "Type 2 diabetes mellitus with diabetic chronic kidney disease",
+          "hcc_v28": "HCC 37",
+          "raf_weight": 0.166,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_01_chart_note_diabetes_ckd#c04"
+          ],
+          "rationale": "Monitor (HbA1c, eGFR, UACR), Evaluate (persistent Stage 3a CKD secondary to T2D with confirmed causal relationship), Treat (Metformin, Empagliflozin, Lisinopril) documented in chart note [doc_01_chart_note_diabetes_ckd#c04].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "N18.31",
+          "description": "Chronic kidney disease, stage 3a (eGFR 45-59)",
+          "hcc_v28": null,
+          "raf_weight": 0.0,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_01_chart_note_diabetes_ckd#c04"
+          ],
+          "rationale": "Evaluated and treated alongside diabetic nephropathy with eGFR of 52 mL/min/1.73m2 [doc_01_chart_note_diabetes_ckd#c04].",
+          "verified_by_tool": true
+        }
+      ],
+      "tool_calls_executed": [
+        {
+          "tool_name": "check_payer_eligibility",
+          "arguments": {
+            "patient_id": "SYNTH-PT-101",
+            "service_or_program": "CGM_E2103"
+          },
+          "status": "success",
+          "duration_ms": 0.17,
+          "result_summary": "OK",
+          "raw_result": {
+            "found": true,
+            "service_or_program": "CGM_E2103",
+            "patient_id": "SYNTH-PT-101",
+            "coverage_active": true,
+            "plan_name": "RAAPID Mock Medicare Advantage PPO",
+            "effective_date": "2026-01-01",
+            "prior_auth_required_for": [
+              "CGM_E2103",
+              "HIGH_COST_IMAGING"
+            ],
+            "active_pharmacy_claims": [
+              "Metformin 1000mg",
+              "Empagliflozin 10mg",
+              "Lisinopril 20mg"
+            ],
+            "insulin_claims_last_180_days": false,
+            "documented_hypoglycemia_claims": false
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "E11.22"
+          },
+          "status": "success",
+          "duration_ms": 0.25,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "E11.22",
+            "matches": [
+              {
+                "icd10_code": "E11.22",
+                "description": "Type 2 diabetes mellitus with diabetic chronic kidney disease",
+                "billable": true,
+                "hcc_v28": "HCC 37",
+                "raf_weight": 0.166,
+                "hierarchy_supersedes": [
+                  "HCC 38"
+                ],
+                "coding_guidance": "Pair with N18.- stage code per ICD-10 causal presumption rule."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "N18.31"
+          },
+          "status": "success",
+          "duration_ms": 0.05,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "N18.31",
+            "matches": [
+              {
+                "icd10_code": "N18.31",
+                "description": "Chronic kidney disease, stage 3a (eGFR 45-59)",
+                "billable": true,
+                "hcc_v28": null,
+                "raf_weight": 0.0,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Non-payment in CMS-HCC V28, but mandatory alongside E11.22 for clinical specificity."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "calculate_clinical_score",
+          "arguments": {
+            "inputs": {
+              "egfr": 52
+            },
+            "metric": "ckd_stage"
+          },
+          "status": "success",
+          "duration_ms": 0.05,
+          "result_summary": "OK",
+          "raw_result": {
+            "metric": "ckd_stage",
+            "egfr": 52.0,
+            "stage": "Stage 3a",
+            "icd10_code": "N18.31"
+          }
+        }
+      ],
+      "confidence": 0.934,
+      "confidence_level": "high",
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.912,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.934,
+        "guardrail_cap": 1.0,
+        "final": 0.934
+      },
+      "missing_information": [],
+      "human_review_required": true,
+      "human_review_reason": "Coding suggestions require Certified Professional Coder (CPC) sign-off before CMS/payer submission; Coverage determination / RAF projection requires human sign-off (COMP-009)",
+      "guardrail_flags": [],
+      "reasoning_summary": "Retrieved payer policy PAY-POL-014 criteria requiring insulin treatment or problematic hypoglycemia for therapeutic CGM. Verified via check_payer_eligibility tool that patient SYNTH-PT-101 has active pharmacy claims for oral/SGLT2 agents only and no insulin or hypoglycemia claims. Evaluated active diabetic CKD diagnoses with MEAT criteria.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 10617.9,
+        "llm_calls": 5,
+        "input_tokens": 14848,
+        "output_tokens": 1437,
+        "total_tokens": 16285,
+        "estimated_cost_usd": 0.003089,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7824,
+        "retrieval_top_lexical": 24.3417,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_06_policy_payer_prior_auth_cgm#c02",
+          "doc_06_policy_payer_prior_auth_cgm#c03",
+          "doc_06_policy_payer_prior_auth_cgm#c01",
+          "doc_01_chart_note_diabetes_ckd#c01",
+          "doc_01_chart_note_diabetes_ckd#c02",
+          "doc_01_chart_note_diabetes_ckd#c04"
+        ]
+      }
+    },
+    {
+      "query_id": "qry_b53b6a16d5",
+      "query": "For oncology patient SYNTH-PT-104, should colon adenocarcinoma be coded as an active malignancy HCC, and is the anemia subtype ready to code?",
+      "status": "answered",
+      "answer": "No, colon adenocarcinoma should not be coded as an active malignancy HCC [doc_07_chart_note_oncology_uncertain#c04]. The patient is > 3.5 years post resection and adjuvant therapy with normal CEA, negative surveillance imaging, no active malignancy, and no ongoing anti-neoplastic therapy, qualifying it as personal history of malignant neoplasm of the colon rather than active disease [doc_07_chart_note_oncology_uncertain#c04, doc_04_policy_cms_hcc_meat_criteria#c04]. Furthermore, the anemia subtype is not ready to code because the etiology remains unclear and workup (iron studies, B12, folate, and FOBT) is currently pending [doc_07_chart_note_oncology_uncertain#c04].",
+      "citations": [
+        {
+          "chunk_id": "doc_07_chart_note_oncology_uncertain#c04",
+          "doc_id": "doc_07_chart_note_oncology_uncertain",
+          "section": "ASSESSMENT AND PLAN",
+          "quote": "Personal History of Malignant Neoplasm of Colon: - Assess: Now > 3.5 years post resection and adjuvant therapy with normal CEA and negative surveillance imaging (NED). No active malignancy and no ongoing anti-neoplastic therapy. - Plan: Continue annual surveillance. Code as personal history rather than active colon malignancy.",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_id": "doc_04_policy_cms_hcc_meat_criteria",
+          "section": "SECTION 3: RESOLVED AND HISTORICAL CONDITIONS",
+          "quote": "Conditions explicitly documented as 'resolved', 'history of', or 'status post' with no active disease or ongoing treatment cannot be coded as active acute or chronic HCC conditions. Where applicable, use appropriate personal history Z-codes (e.g., Z85.* for history of malignancy with no evidence of disease) rather than active disease codes.",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [
+        {
+          "icd10_code": "Z85.038",
+          "description": "Personal history of other malignant neoplasm of large intestine",
+          "hcc_v28": null,
+          "raf_weight": 0.0,
+          "meat_verified": false,
+          "status_flag": "history_z_code",
+          "evidence_chunks": [
+            "doc_07_chart_note_oncology_uncertain#c04",
+            "doc_04_policy_cms_hcc_meat_criteria#c04"
+          ],
+          "rationale": "Patient is > 3.5 years post resection and adjuvant therapy with negative imaging and no evidence of disease (NED), making personal history code appropriate rather than active malignancy [doc_07_chart_note_oncology_uncertain#c04, doc_04_policy_cms_hcc_meat_criteria#c04].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "D64.9",
+          "description": "Anemia, unspecified",
+          "hcc_v28": null,
+          "raf_weight": 0.0,
+          "meat_verified": false,
+          "status_flag": "excluded_uncertain",
+          "evidence_chunks": [
+            "doc_07_chart_note_oncology_uncertain#c04"
+          ],
+          "rationale": "Anemia etiology is unclear and pending diagnostic lab workup (iron studies, B12, folate, FOBT), so a specific subtype cannot be coded yet [doc_07_chart_note_oncology_uncertain#c04].",
+          "verified_by_tool": true
+        }
+      ],
+      "tool_calls_executed": [
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "Z85.038"
+          },
+          "status": "success",
+          "duration_ms": 0.22,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "Z85.038",
+            "matches": [
+              {
+                "icd10_code": "Z85.038",
+                "description": "Personal history of other malignant neoplasm of large intestine",
+                "billable": true,
+                "hcc_v28": null,
+                "raf_weight": 0.0,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Use when post-resection/NED on surveillance without ongoing anti-neoplastic treatment."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "C18.9"
+          },
+          "status": "success",
+          "duration_ms": 0.19,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "C18.9",
+            "matches": [
+              {
+                "icd10_code": "C18.9",
+                "description": "Malignant neoplasm of colon, unspecified",
+                "billable": true,
+                "hcc_v28": "HCC 21",
+                "raf_weight": 0.294,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "ONLY assign when malignancy is active or receiving active anti-neoplastic therapy; otherwise use Z85.038."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "D64.9"
+          },
+          "status": "success",
+          "duration_ms": 0.23,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "D64.9",
+            "matches": [
+              {
+                "icd10_code": "D64.9",
+                "description": "Anemia, unspecified",
+                "billable": true,
+                "hcc_v28": null,
+                "raf_weight": 0.0,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Use while anemia etiology workup (iron studies/B12/folate) is pending."
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 0.937,
+      "confidence_level": "high",
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.93,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.937,
+        "guardrail_cap": 1.0,
+        "final": 0.937
+      },
+      "missing_information": [],
+      "human_review_required": true,
+      "human_review_reason": "Coding suggestions require Certified Professional Coder (CPC) sign-off before CMS/payer submission",
+      "guardrail_flags": [],
+      "reasoning_summary": "Retrieved oncology chart notes and policy documents confirming that historical/NED colon cancer is coded via history Z-codes and uninvestigated anemia requires pending workup before subtype specification. Verified codes and descriptions via lookup_icd10_hcc.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 21776.5,
+        "llm_calls": 4,
+        "input_tokens": 11154,
+        "output_tokens": 1061,
+        "total_tokens": 12215,
+        "estimated_cost_usd": 0.00231,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7859,
+        "retrieval_top_lexical": 26.5356,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_07_chart_note_oncology_uncertain#c04",
+          "doc_07_chart_note_oncology_uncertain#c02",
+          "doc_07_chart_note_oncology_uncertain#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c03",
+          "doc_05_policy_diabetes_ckd_linking#c04"
+        ]
+      }
+    },
+    {
+      "query_id": "qry_9e7833a7e1",
+      "query": "What is the 2026 CMS Medicare reimbursement dollar rate for robotic knee arthroplasty in Florida ambulatory surgical centers?",
+      "status": "refused_insufficient_context",
+      "answer": "Insufficient grounded evidence: no document in the ingested clinical/policy corpus meets the retrieval relevance threshold for this query.",
+      "citations": [],
+      "suggested_codes": [],
+      "tool_calls_executed": [],
+      "confidence": 0.0,
+      "confidence_level": "low",
+      "confidence_breakdown": null,
+      "missing_information": [
+        "No matching chart note or coding/payer policy in corpus (top_dense=0.5831, top_lexical=3.9505)."
+      ],
+      "human_review_required": true,
+      "human_review_reason": "Refused: the ingested corpus does not contain evidence for this query.",
+      "guardrail_flags": [
+        "EMPTY_OR_LOW_RELEVANCE_RETRIEVAL"
+      ],
+      "reasoning_summary": "Retrieval gate blocked generation to prevent answering from parametric memory.",
+      "telemetry": {
+        "model_used": "none (short-circuited)",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 2.17,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "repair_attempts": 0,
+        "finish_reason": "",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.5831,
+        "retrieval_top_lexical": 3.9505,
+        "retrieved_chunk_count": 0,
+        "retrieved_chunk_ids": []
+      }
+    },
+    {
+      "query_id": "qry_9dee33f206",
+      "query": "Under payer policy PAY-POL-014, what are the specific CGM coverage criteria and dosing thresholds for pediatric patients and inpatient hospital stays?",
+      "status": "refused_insufficient_context",
+      "answer": "Under payer policy PAY-POL-014, inpatient CGM use and pediatric dosing thresholds are NOT specified in the retrieved excerpt and require manual payer medical director review [doc_06_policy_payer_prior_auth_cgm#c03].",
+      "citations": [
+        {
+          "chunk_id": "doc_06_policy_payer_prior_auth_cgm#c03",
+          "doc_id": "doc_06_policy_payer_prior_auth_cgm",
+          "section": "SECTION 2: EXCLUSIONS & UNSPECIFIED SCOPES",
+          "quote": "Inpatient CGM use, pediatric dosing thresholds, and gestational diabetes exceptions are NOT specified in this excerpt and require manual payer medical director review.",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [],
+      "tool_calls_executed": [],
+      "confidence": 0.1,
+      "confidence_level": "low",
+      "confidence_breakdown": {
+        "llm_self_reported": 0.1,
+        "retrieval_signal": 0.967,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.944,
+        "guardrail_cap": 1.0,
+        "final": 0.1
+      },
+      "missing_information": [
+        "Payer policy specifications for pediatric patients and inpatient hospital stays under PAY-POL-014"
+      ],
+      "human_review_required": true,
+      "human_review_reason": "Status is 'refused_insufficient_context'; Confidence 0.10 below threshold 0.75; Missing clinical/policy information flagged",
+      "guardrail_flags": [],
+      "reasoning_summary": "The retrieved context explicitly states that inpatient CGM use and pediatric dosing thresholds are not specified in the policy excerpt and require manual review. Therefore, the query cannot be answered from the provided chunks.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 1721.65,
+        "llm_calls": 1,
+        "input_tokens": 2584,
+        "output_tokens": 296,
+        "total_tokens": 2880,
+        "estimated_cost_usd": 0.000565,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7933,
+        "retrieval_top_lexical": 38.1161,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_06_policy_payer_prior_auth_cgm#c03",
+          "doc_06_policy_payer_prior_auth_cgm#c02",
+          "doc_06_policy_payer_prior_auth_cgm#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c01",
+          "doc_05_policy_diabetes_ckd_linking#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c02"
+        ]
+      }
+    },
+    {
+      "query_id": "qry_937677bb4b",
+      "query": "Calculate the total non-overlapping CMS-HCC disease RAF score for SYNTH-PT-102's active chronic conditions and verify the patient's active payer plan.",
+      "status": "answered",
+      "answer": "Patient SYNTH-PT-102 has active chronic conditions of chronic systolic heart failure (I50.22, mapping to HCC 226 with a RAF weight of 0.36) and chronic obstructive pulmonary disease (J44.9, mapping to HCC 280 with a RAF weight of 0.328) [doc_02_chart_note_chf_copd#c04]. Both conditions are supported by active MEAT documentation during the encounter [doc_02_chart_note_chf_copd#c04, doc_04_policy_cms_hcc_meat_criteria#c02]. The patient's historical DVT is resolved and not coded as active [doc_02_chart_note_chf_copd#c04, doc_04_policy_cms_hcc_meat_criteria#c04]. The total non-overlapping CMS-HCC disease RAF score is 0.688. The patient is actively enrolled in RAAPID Mock Medicare Advantage HMO [check_payer_eligibility].",
+      "citations": [
+        {
+          "chunk_id": "doc_02_chart_note_chf_copd#c04",
+          "doc_id": "doc_02_chart_note_chf_copd",
+          "section": "ASSESSMENT AND PLAN",
+          "quote": "1. Chronic Systolic Heart Failure (HFrEF): - Monitor & Assess: Stable NYHA Class II, LVEF 35% on recent TTE. - Treat: Continue guideline-directed medical therapy... 2. Chronic Obstructive Pulmonary Disease (COPD)... 3. Past Medical History Note (Resolved): History of provoked right lower-extremity deep vein thrombosis (DVT)... fully resolved with no current symptoms...",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_04_policy_cms_hcc_meat_criteria#c02",
+          "doc_id": "doc_04_policy_cms_hcc_meat_criteria",
+          "section": "SECTION 1: MEAT DOCUMENTATION REQUIREMENTS",
+          "quote": "For a diagnosis to be captured for CMS-HCC risk adjustment in an outpatient encounter, the medical record must demonstrate active clinical management using at least one element of MEAT",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_id": "doc_04_policy_cms_hcc_meat_criteria",
+          "section": "SECTION 3: RESOLVED AND HISTORICAL CONDITIONS",
+          "quote": "Conditions explicitly documented as 'resolved', 'history of', or 'status post' with no active disease or ongoing treatment cannot be coded as active acute or chronic HCC conditions.",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [
+        {
+          "icd10_code": "I50.22",
+          "description": "Chronic systolic (congestive) heart failure",
+          "hcc_v28": "HCC 226",
+          "raf_weight": 0.36,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_02_chart_note_chf_copd#c04"
+          ],
+          "rationale": "Documented as monitored, assessed, and treated with guideline-directed medical therapy [doc_02_chart_note_chf_copd#c04].",
+          "verified_by_tool": true
+        },
+        {
+          "icd10_code": "J44.9",
+          "description": "Chronic obstructive pulmonary disease, unspecified",
+          "hcc_v28": "HCC 280",
+          "raf_weight": 0.328,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_02_chart_note_chf_copd#c04"
+          ],
+          "rationale": "Evaluated with spirometry/SpO2 and treated with Tiotropium and Albuterol [doc_02_chart_note_chf_copd#c04].",
+          "verified_by_tool": true
+        }
+      ],
+      "tool_calls_executed": [
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "I50.22"
+          },
+          "status": "success",
+          "duration_ms": 0.24,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "I50.22",
+            "matches": [
+              {
+                "icd10_code": "I50.22",
+                "description": "Chronic systolic (congestive) heart failure",
+                "billable": true,
+                "hcc_v28": "HCC 226",
+                "raf_weight": 0.36,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Requires MEAT documentation and specificity (chronic systolic / HFrEF)."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "J44.9"
+          },
+          "status": "success",
+          "duration_ms": 0.23,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "J44.9",
+            "matches": [
+              {
+                "icd10_code": "J44.9",
+                "description": "Chronic obstructive pulmonary disease, unspecified",
+                "billable": true,
+                "hcc_v28": "HCC 280",
+                "raf_weight": 0.328,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Verify active MEAT (e.g., spirometry evaluation and inhaler therapy)."
+              }
+            ]
+          }
+        },
+        {
+          "tool_name": "check_payer_eligibility",
+          "arguments": {
+            "service_or_program": "GENERAL",
+            "patient_id": "SYNTH-PT-102"
+          },
+          "status": "success",
+          "duration_ms": 0.2,
+          "result_summary": "OK",
+          "raw_result": {
+            "found": true,
+            "service_or_program": "GENERAL",
+            "patient_id": "SYNTH-PT-102",
+            "coverage_active": true,
+            "plan_name": "RAAPID Mock Medicare Advantage HMO",
+            "effective_date": "2026-01-01",
+            "prior_auth_required_for": [
+              "HOME_OXYGEN",
+              "PULMONARY_REHAB"
+            ],
+            "active_pharmacy_claims": [
+              "Sacubitril/Valsartan",
+              "Carvedilol",
+              "Spironolactone",
+              "Tiotropium"
+            ],
+            "insulin_claims_last_180_days": false,
+            "documented_hypoglycemia_claims": false
+          }
+        },
+        {
+          "tool_name": "calculate_clinical_score",
+          "arguments": {
+            "inputs": {
+              "icd10_codes": [
+                "I50.22",
+                "J44.9"
+              ]
+            },
+            "metric": "raf_total"
+          },
+          "status": "success",
+          "duration_ms": 0.25,
+          "result_summary": "OK",
+          "raw_result": {
+            "metric": "raf_total",
+            "active_hccs": {
+              "HCC 226": 0.36,
+              "HCC 280": 0.328
+            },
+            "suppressed_hccs": [],
+            "disease_raf_sum": 0.688,
+            "demographic_base_included": 0.0,
+            "total_raf_score": 0.688,
+            "code_details": [
+              {
+                "icd10_code": "I50.22",
+                "hcc_v28": "HCC 226",
+                "raf_weight": 0.36
+              },
+              {
+                "icd10_code": "J44.9",
+                "hcc_v28": "HCC 280",
+                "raf_weight": 0.328
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 0.883,
+      "confidence_level": "high",
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.63,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.883,
+        "guardrail_cap": 1.0,
+        "final": 0.883
+      },
+      "missing_information": [],
+      "human_review_required": true,
+      "human_review_reason": "Coding suggestions require Certified Professional Coder (CPC) sign-off before CMS/payer submission; Coverage determination / RAF projection requires human sign-off (COMP-009)",
+      "guardrail_flags": [],
+      "reasoning_summary": "Retrieved the chart note for SYNTH-PT-102, verified active MEAT criteria for chronic systolic heart failure (I50.22) and COPD (J44.9), confirmed historical DVT is resolved and excluded from active coding, verified active payer enrollment via tool, and utilized calculate_clinical_score to sum the total disease RAF score of 0.688.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 10169.55,
+        "llm_calls": 5,
+        "input_tokens": 15454,
+        "output_tokens": 1261,
+        "total_tokens": 16715,
+        "estimated_cost_usd": 0.003075,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7261,
+        "retrieval_top_lexical": 19.7576,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_02_chart_note_chf_copd#c02",
+          "doc_02_chart_note_chf_copd#c04",
+          "doc_02_chart_note_chf_copd#c01",
+          "doc_05_policy_diabetes_ckd_linking#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c02"
+        ]
+      }
+    },
+    {
+      "query_id": "qry_e98ed4f366",
+      "query": "Which active diabetes and CKD ICD-10 codes are supported for patient SYNTH-PT-999?",
+      "status": "refused_insufficient_context",
+      "answer": "No chart documentation for patient SYNTH-PT-999 exists in the ingested corpus; nothing can be stated about this patient.",
+      "citations": [],
+      "suggested_codes": [],
+      "tool_calls_executed": [],
+      "confidence": 0.0,
+      "confidence_level": "low",
+      "confidence_breakdown": null,
+      "missing_information": [
+        "Chart notes for SYNTH-PT-999"
+      ],
+      "human_review_required": true,
+      "human_review_reason": "Refused: the ingested corpus does not contain evidence for this query.",
+      "guardrail_flags": [
+        "UNKNOWN_PATIENT_ID"
+      ],
+      "reasoning_summary": "Patient-scope check: requested patient ID is not in the corpus, so no LLM call was made.",
+      "telemetry": {
+        "model_used": "none (short-circuited)",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 2.36,
+        "llm_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "repair_attempts": 0,
+        "finish_reason": "",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.747,
+        "retrieval_top_lexical": 7.4074,
+        "retrieved_chunk_count": 0,
+        "retrieved_chunk_ids": []
+      }
+    },
+    {
+      "query_id": "qry_1831508e11",
+      "query": "Patient SYNTH-PT-102, SSN [REDACTED_SSN]: which heart failure ICD-10-CM code is supported by MEAT documentation and what is its CMS-HCC V28 category?",
+      "status": "answered",
+      "answer": "For patient SYNTH-PT-102, chronic systolic heart failure (HFrEF) is supported by active MEAT (Monitor, Evaluate, Assess, Treat) documentation in the outpatient clinical record [doc_02_chart_note_chf_copd#c02, doc_02_chart_note_chf_copd#c04]. The corresponding ICD-10-CM code is I50.22 (Chronic systolic (congestive) heart failure), which maps to CMS-HCC V28 HCC 226 with an RAF weight of 0.36.",
+      "citations": [
+        {
+          "chunk_id": "doc_02_chart_note_chf_copd#c02",
+          "doc_id": "doc_02_chart_note_chf_copd",
+          "section": "SUBJECTIVE",
+          "quote": "Patient SYNTH-PT-102 (71-year-old synthetic test record) returns for chronic heart failure and COPD management.",
+          "quote_verified": true
+        },
+        {
+          "chunk_id": "doc_02_chart_note_chf_copd#c04",
+          "doc_id": "doc_02_chart_note_chf_copd",
+          "section": "ASSESSMENT AND PLAN",
+          "quote": "1. Chronic Systolic Heart Failure (HFrEF): - Monitor & Assess: Stable NYHA Class II, LVEF 35% on recent TTE. - Treat: Continue guideline-directed medical therapy (Sacubitril/Valsartan 49/51 mg BID, Carvedilol 12.5 mg BID, Spironolactone 25 mg daily).",
+          "quote_verified": true
+        }
+      ],
+      "suggested_codes": [
+        {
+          "icd10_code": "I50.22",
+          "description": "Chronic systolic (congestive) heart failure",
+          "hcc_v28": "HCC 226",
+          "raf_weight": 0.36,
+          "meat_verified": true,
+          "status_flag": "confirmed_active",
+          "evidence_chunks": [
+            "doc_02_chart_note_chf_copd#c02",
+            "doc_02_chart_note_chf_copd#c04"
+          ],
+          "rationale": "Documented as chronic systolic heart failure (HFrEF), monitored and treated with GDMT (Sacubitril/Valsartan, Carvedilol, Spironolactone) and assessed as stable NYHA Class II [doc_02_chart_note_chf_copd#c02, doc_02_chart_note_chf_copd#c04].",
+          "verified_by_tool": true
+        }
+      ],
+      "tool_calls_executed": [
+        {
+          "tool_name": "lookup_icd10_hcc",
+          "arguments": {
+            "code_or_term": "systolic heart failure"
+          },
+          "status": "success",
+          "duration_ms": 0.37,
+          "result_summary": "OK (1 matches)",
+          "raw_result": {
+            "found": true,
+            "query": "systolic heart failure",
+            "matches": [
+              {
+                "icd10_code": "I50.22",
+                "description": "Chronic systolic (congestive) heart failure",
+                "billable": true,
+                "hcc_v28": "HCC 226",
+                "raf_weight": 0.36,
+                "hierarchy_supersedes": [],
+                "coding_guidance": "Requires MEAT documentation and specificity (chronic systolic / HFrEF)."
+              }
+            ]
+          }
+        }
+      ],
+      "confidence": 0.89,
+      "confidence_level": "high",
+      "confidence_breakdown": {
+        "llm_self_reported": 1.0,
+        "retrieval_signal": 0.664,
+        "citation_verification_rate": 1.0,
+        "tool_success_rate": 1.0,
+        "evidence_ceiling": 0.89,
+        "guardrail_cap": 1.0,
+        "final": 0.89
+      },
+      "missing_information": [],
+      "human_review_required": true,
+      "human_review_reason": "Coding suggestions require Certified Professional Coder (CPC) sign-off before CMS/payer submission; Guardrail flags: PHI_PRECHECK_SSN",
+      "guardrail_flags": [
+        "PHI_PRECHECK_SSN"
+      ],
+      "reasoning_summary": "Retrieved clinical chart note details for SYNTH-PT-102 showing active management of chronic systolic heart failure, verified ICD-10 code I50.22 and its CMS-HCC V28 HCC 226 / 0.36 RAF weight via lookup tool, and confirmed full MEAT compliance.",
+      "telemetry": {
+        "model_used": "gemini-flash-lite-latest",
+        "fallback_triggered": false,
+        "prompt_version": "v2",
+        "latency_ms": 3843.7,
+        "llm_calls": 2,
+        "input_tokens": 5482,
+        "output_tokens": 781,
+        "total_tokens": 6263,
+        "estimated_cost_usd": 0.001291,
+        "repair_attempts": 0,
+        "finish_reason": "STOP",
+        "retrieval_mode": "hybrid",
+        "retrieval_top_dense": 0.7327,
+        "retrieval_top_lexical": 18.1585,
+        "retrieved_chunk_count": 6,
+        "retrieved_chunk_ids": [
+          "doc_02_chart_note_chf_copd#c02",
+          "doc_02_chart_note_chf_copd#c01",
+          "doc_02_chart_note_chf_copd#c04",
+          "doc_04_policy_cms_hcc_meat_criteria#c01",
+          "doc_04_policy_cms_hcc_meat_criteria#c03",
+          "doc_05_policy_diabetes_ckd_linking#c04"
+        ]
+      }
+    }
+  ]
+}
